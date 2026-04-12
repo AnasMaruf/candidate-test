@@ -78,10 +78,9 @@ class SupplierController extends Controller
     public function show(Supplier $supplier)
     {
         $supplier->loadCount('cltLayups');
-        $primaryLayup = $supplier->cltLayups()->latest()->first();
         $layups = $supplier->cltLayups()->latest()->paginate(4, ['*'], 'layups_page')->withQueryString();
 
-        return view('pages.supplier.show', compact('supplier', 'layups', 'primaryLayup'));
+        return view('pages.supplier.show', compact('supplier', 'layups'));
     }
 
     /**

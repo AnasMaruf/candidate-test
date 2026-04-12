@@ -104,38 +104,6 @@
                                 <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
                             @enderror
                         </div>
-
-                        <div>
-                            <label for="primary_contact" class="mb-2 block text-sm font-medium text-slate-700">Primary contact</label>
-                            <input id="primary_contact" name="primary_contact" type="text" value="{{ old('primary_contact', $layup?->primary_contact) }}" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100" />
-                            @error('primary_contact')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="location" class="mb-2 block text-sm font-medium text-slate-700">Location</label>
-                            <input id="location" name="location" type="text" value="{{ old('location', $layup?->location) }}" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100" />
-                            @error('location')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="material_certification" class="mb-2 block text-sm font-medium text-slate-700">Material certification</label>
-                            <input id="material_certification" name="material_certification" type="text" value="{{ old('material_certification', $layup?->material_certification) }}" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100" />
-                            @error('material_certification')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
-
-                        <div>
-                            <label for="audit_date" class="mb-2 block text-sm font-medium text-slate-700">Audit date</label>
-                            <input id="audit_date" name="audit_date" type="date" value="{{ old('audit_date', $layup?->audit_date?->format('Y-m-d')) }}" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100" />
-                            @error('audit_date')
-                                <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
-                            @enderror
-                        </div>
                     </div>
 
                     <div class="mt-8 flex items-center justify-end gap-3 border-t border-[#efe7dc] pt-6">

@@ -42,14 +42,4 @@ class Supplier extends Model
 
         return 'SUP-' . $year . '-' . str_pad((string) $this->id, 3, '0', STR_PAD_LEFT);
     }
-
-    public function latestAuditDate(): ?string
-    {
-        $latestAudit = $this->cltLayups()
-            ->whereNotNull('audit_date')
-            ->latest('audit_date')
-            ->value('audit_date');
-
-        return $latestAudit ? \Illuminate\Support\Carbon::parse($latestAudit)->format('M d, Y') : null;
-    }
 }

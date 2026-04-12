@@ -10,10 +10,6 @@ class CltLayup extends Model
 {
     protected $guarded = ['id'];
 
-    protected $casts = [
-        'audit_date' => 'date',
-    ];
-
     protected $appends = [
         'layup_code',
         'status_badge_classes',

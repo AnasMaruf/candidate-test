@@ -19,6 +19,7 @@ Route::middleware('auth')->group(function () {
     })->name('dashboard');
     Route::resource('supplier', SupplierController::class);
     Route::get('supplier/{supplier}/layups/export', [CltLayupController::class, 'export'])->name('supplier.layups.export');
+    Route::get('supplier/{supplier}/layups/import-template', [CltLayupController::class, 'importTemplate'])->name('supplier.layups.import-template');
     Route::post('supplier/{supplier}/layups/import', [CltLayupController::class, 'import'])->name('supplier.layups.import');
     Route::resource('clt-layup', CltLayupController::class);
     Route::resource('clt-layer', CltLayerController::class);
