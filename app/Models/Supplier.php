@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Supplier extends Model
 {
+    use HasFactory;
+
     protected $guarded = ['id'];
 
     protected $appends = [
@@ -16,8 +19,6 @@ class Supplier extends Model
 
     /**
      * Get all of the cltLayoups for the Supplier
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
     public function cltLayups(): HasMany
     {
@@ -40,6 +41,6 @@ class Supplier extends Model
     {
         $year = $this->created_at?->format('Y') ?? now()->format('Y');
 
-        return 'SUP-' . $year . '-' . str_pad((string) $this->id, 3, '0', STR_PAD_LEFT);
+        return 'SUP-'.$year.'-'.str_pad((string) $this->id, 3, '0', STR_PAD_LEFT);
     }
 }

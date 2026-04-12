@@ -2,111 +2,89 @@
 
 namespace App\Http\Controllers;
 
+use App\Contracts\Repositories\CltLayupRepositoryInterface;
+use App\Contracts\Services\CltLayerServiceInterface;
+use App\Http\Requests\CltLayer\StoreCltLayerRequest;
+use App\Http\Requests\CltLayer\UpdateCltLayerRequest;
 use App\Models\CltLayer;
-use App\Models\CltLayup;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class CltLayerController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public function __construct(
+        private readonly CltLayerServiceInterface $layerService,
+        private readonly CltLayupRepositoryInterface $layupRepository
+    ) {}
+
     public function index(Request $request)
     {
+        $this->authorize('viewAny', CltLayer::class);
+
         $layupId = $request->integer('layup');
-        $query = CltLayer::query()->with('cltLayup.supplier')->orderBy('layer_order');
-
-        if ($layupId) {
-            $query->where('clt_layup_id', $layupId);
-        }
-
-        $layers = $query->paginate(12)->withQueryString();
+        $layers = $this->layerService->paginate($layupId);
 
         return view('pages.clt-layer.index', compact('layers', 'layupId'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create(Request $request)
     {
-        $layups = CltLayup::with('supplier')->orderBy('name')->get();
+        $this->authorize('create', CltLayer::class);
+
+        $layups = $this->layupRepository->allOrderedWithSupplier();
         $selectedLayup = $request->integer('layup')
-            ? CltLayup::with('supplier')->find($request->integer('layup'))
+            ? $layups->firstWhere('id', $request->integer('layup'))
             : null;
 
         return view('pages.clt-layer.create', compact('layups', 'selectedLayup'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(StoreCltLayerRequest $request)
     {
-        $layer = CltLayer::create($this->validatedData($request));
+        $layer = $this->layerService->create($request->validated());
 
         return redirect()
             ->route('clt-layup.show', $layer->clt_layup_id)
             ->with('status', "Layer L{$layer->layer_order} created successfully.");
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(CltLayer $cltLayer)
     {
-        $cltLayer->load('cltLayup.supplier');
+        $this->authorize('view', $cltLayer);
+
+        $cltLayer = $this->layerService->getShowData($cltLayer);
 
         return view('pages.clt-layer.show', compact('cltLayer'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(CltLayer $cltLayer)
     {
-        $layups = CltLayup::with('supplier')->orderBy('name')->get();
-        $cltLayer->load('cltLayup.supplier');
+        $this->authorize('update', $cltLayer);
+
+        $layups = $this->layupRepository->allOrderedWithSupplier();
+        $cltLayer = $this->layerService->getShowData($cltLayer);
 
         return view('pages.clt-layer.edit', compact('cltLayer', 'layups'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, CltLayer $cltLayer)
+    public function update(UpdateCltLayerRequest $request, CltLayer $cltLayer)
     {
-        $cltLayer->update($this->validatedData($request));
+        $cltLayer = $this->layerService->update($cltLayer, $request->validated());
 
         return redirect()
             ->route('clt-layup.show', $cltLayer->clt_layup_id)
             ->with('status', "Layer L{$cltLayer->layer_order} updated successfully.");
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(CltLayer $cltLayer)
     {
+        $this->authorize('delete', $cltLayer);
+
         $layupId = $cltLayer->clt_layup_id;
-        $label = 'L' . $cltLayer->layer_order;
-        $cltLayer->delete();
+        $label = 'L'.$cltLayer->layer_order;
+        $this->layerService->delete($cltLayer);
 
         return redirect()
             ->route('clt-layup.show', $layupId)
             ->with('status', "Layer {$label} deleted successfully.");
-    }
-
-    private function validatedData(Request $request): array
-    {
-        return $request->validate([
-            'clt_layup_id' => ['required', 'integer', Rule::exists('clt_layups', 'id')],
-            'layer_order' => ['required', 'integer', 'min:1', 'max:99'],
-            'thickness' => ['required', 'numeric', 'min:0.01'],
-            'width' => ['required', 'numeric', 'min:1'],
-            'angle' => ['required', Rule::in([0, 90, '0', '90'])],
-            'grade' => ['required', 'string', 'max:50'],
-        ]);
     }
 }

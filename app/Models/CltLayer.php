@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Enums\LayerAngle;
+use App\Enums\LayerGrade;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class CltLayer extends Model
 {
+    use HasFactory;
+
     protected $guarded = ['id'];
 
     protected $appends = [
@@ -14,10 +19,16 @@ class CltLayer extends Model
         'grade_badge_classes',
     ];
 
+    protected function casts(): array
+    {
+        return [
+            'angle' => LayerAngle::class,
+            'grade' => LayerGrade::class,
+        ];
+    }
+
     /**
      * Get the cltLayup that owns the CltLayer
-     *
-     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
      */
     public function cltLayup(): BelongsTo
     {
@@ -26,15 +37,11 @@ class CltLayer extends Model
 
     public function getOrientationLabelAttribute(): string
     {
-        return ((int) $this->angle) === 90 ? '90°' : '0°';
+        return ($this->angle ?? LayerAngle::Longitudinal)->label();
     }
 
     public function getGradeBadgeClassesAttribute(): string
     {
-        return match (strtoupper((string) $this->grade)) {
-            'C24' => 'bg-emerald-50 text-emerald-700',
-            'C16' => 'bg-amber-50 text-amber-700',
-            default => 'bg-slate-100 text-slate-700',
-        };
+        return ($this->grade ?? LayerGrade::C24)->badgeClasses();
     }
 }

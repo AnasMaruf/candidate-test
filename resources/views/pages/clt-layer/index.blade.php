@@ -42,7 +42,7 @@
                                     <td class="px-6 py-4">{{ $layer->cltLayup->name }}</td>
                                     <td class="px-6 py-4">{{ number_format($layer->thickness, 0) }}mm</td>
                                     <td class="px-6 py-4">{{ $layer->orientation_label }}</td>
-                                    <td class="px-6 py-4"><span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layer->grade_badge_classes }}">{{ $layer->grade }}</span></td>
+                                    <td class="px-6 py-4"><span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layer->grade_badge_classes }}">{{ $layer->grade?->value }}</span></td>
                                     <td class="px-6 py-4">
                                         <div class="flex justify-end gap-2">
                                             <a href="{{ route('clt-layer.show', $layer) }}" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600">View</a>

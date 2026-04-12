@@ -13,6 +13,7 @@
     <x-slot name="header">
         @php
             $backTarget = old('supplier_id', $layup?->supplier_id ?? $selectedSupplier?->id);
+            $selectedStatus = old('status', $layup?->status?->value ?? \App\Enums\LayupStatus::Draft->value);
         @endphp
         <div class="flex items-center justify-between gap-4">
             <div>
@@ -96,8 +97,8 @@
                         <div>
                             <label for="status" class="mb-2 block text-sm font-medium text-slate-700">Status</label>
                             <select id="status" name="status" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
-                                @foreach (['active' => 'Active', 'draft' => 'Draft', 'archived' => 'Archived'] as $value => $label)
-                                    <option value="{{ $value }}" @selected(old('status', $layup?->status ?? 'draft') === $value)>{{ $label }}</option>
+                                @foreach (\App\Enums\LayupStatus::options() as $value => $label)
+                                    <option value="{{ $value }}" @selected($selectedStatus === $value)>{{ $label }}</option>
                                 @endforeach
                             </select>
                             @error('status')

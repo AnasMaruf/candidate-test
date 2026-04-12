@@ -13,6 +13,8 @@
     <x-slot name="header">
         @php
             $backTarget = old('clt_layup_id', $layer?->clt_layup_id ?? $selectedLayup?->id);
+            $selectedAngle = (string) old('angle', $layer?->angle?->value ?? \App\Enums\LayerAngle::Longitudinal->value);
+            $selectedGrade = old('grade', $layer?->grade?->value ?? \App\Enums\LayerGrade::C24->value);
         @endphp
         <div class="flex items-center justify-between gap-4">
             <div>
@@ -41,7 +43,7 @@
                             <select id="clt_layup_id" name="clt_layup_id" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
                                 @foreach ($layups as $layup)
                                     <option value="{{ $layup->id }}" @selected((string) old('clt_layup_id', $layer?->clt_layup_id ?? $selectedLayup?->id) === (string) $layup->id)>
-                                        {{ $layup->name }} | {{ $layup->supplier->name }}
+                                        {{ $layup->name }} | {{ $layup->supplier?->name ?? 'Unknown supplier' }}
                                     </option>
                                 @endforeach
                             </select>
@@ -77,8 +79,9 @@
                         <div>
                             <label for="angle" class="mb-2 block text-sm font-medium text-slate-700">Angle</label>
                             <select id="angle" name="angle" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
-                                <option value="0" @selected((string) old('angle', $layer?->angle ?? '0') === '0')>0°</option>
-                                <option value="90" @selected((string) old('angle', $layer?->angle) === '90')>90°</option>
+                                @foreach (\App\Enums\LayerAngle::options() as $value => $label)
+                                    <option value="{{ $value }}" @selected($selectedAngle === $value)>{{ $label }}</option>
+                                @endforeach
                             </select>
                             @error('angle')
                                 <p class="mt-2 text-sm text-rose-600">{{ $message }}</p>
@@ -88,8 +91,8 @@
                         <div>
                             <label for="grade" class="mb-2 block text-sm font-medium text-slate-700">Grade</label>
                             <select id="grade" name="grade" class="block w-full rounded-2xl border border-[#ddd4c8] bg-[#fcfbf9] px-4 py-3 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100">
-                                @foreach (['C24', 'C16', 'GL24h', 'GL28h'] as $grade)
-                                    <option value="{{ $grade }}" @selected(old('grade', $layer?->grade ?? 'C24') === $grade)>{{ $grade }}</option>
+                                @foreach (\App\Enums\LayerGrade::values() as $grade)
+                                    <option value="{{ $grade }}" @selected($selectedGrade === $grade)>{{ $grade }}</option>
                                 @endforeach
                             </select>
                             @error('grade')

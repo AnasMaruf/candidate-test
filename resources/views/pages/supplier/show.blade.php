@@ -74,25 +74,20 @@
     </x-slot>
 
     @php($importPreview = session('import_preview'))
+    @php($strategyOptions = \App\Enums\ImportConflictStrategy::options())
     <div
         x-data="{
             importModalOpen: {{ ($errors->has('import_file') && ! $importPreview) ? 'true' : 'false' }},
             conflictDetailOpen: {{ $importPreview ? 'true' : 'false' }},
             importFileName: '',
-            conflictStrategy: '{{ old('conflict_strategy', 'skip') }}',
+            conflictStrategy: '{{ old('conflict_strategy', \App\Enums\ImportConflictStrategy::Skip->value) }}',
             dryRun: {{ old('dry_run') ? 'true' : 'false' }},
             activeConflict: 0,
             pendingImportId: @js($importPreview['pending_import_id'] ?? null),
             previewFileName: @js($importPreview['file_name'] ?? null),
             conflicts: @js($importPreview['conflicts'] ?? []),
             resolutions: @js(old('conflict_resolutions') ? json_decode(old('conflict_resolutions'), true) : []),
-            strategyOptions: {
-                skip: 'Skip conflicts (Default)',
-                overwrite: 'Overwrite existing',
-                duplicate: 'Duplicate layup',
-                reject: 'Reject entire import',
-                manual: 'Resolve manually'
-            },
+            strategyOptions: @js($strategyOptions),
             get openConflicts() {
                 return this.conflicts;
             },
@@ -152,7 +147,7 @@
                         @endif
                     </div>
                     <p class="mt-2">
-                        Strategy: <span class="font-medium capitalize">{{ $report['strategy'] }}</span> |
+                        Strategy: <span class="font-medium">{{ $strategyOptions[$report['strategy']] ?? ucfirst((string) $report['strategy']) }}</span> |
                         Created: <span class="font-medium">{{ $report['created'] }}</span> |
                         Updated: <span class="font-medium">{{ $report['updated'] }}</span> |
                         Duplicated: <span class="font-medium">{{ $report['duplicated'] }}</span> |
@@ -222,7 +217,7 @@
                                     <td class="whitespace-nowrap px-6 py-4 text-slate-500">{{ $layup->revision }}</td>
                                     <td class="whitespace-nowrap px-6 py-4">
                                         <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layup->status_badge_classes }}">
-                                            {{ ucfirst($layup->status) }}
+                                            {{ $layup->status_label }}
                                         </span>
                                     </td>
                                     <td class="px-6 py-4">

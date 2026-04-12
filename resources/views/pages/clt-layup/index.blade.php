@@ -40,7 +40,7 @@
                                     <td class="px-6 py-4 font-medium text-slate-900">{{ $layup->layup_code }}</td>
                                     <td class="px-6 py-4">{{ $layup->name }}</td>
                                     <td class="px-6 py-4">{{ $layup->supplier->name }}</td>
-                                    <td class="px-6 py-4"><span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layup->status_badge_classes }}">{{ ucfirst($layup->status) }}</span></td>
+                                    <td class="px-6 py-4"><span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layup->status_badge_classes }}">{{ $layup->status_label }}</span></td>
                                     <td class="px-6 py-4">
                                         <div class="flex justify-end gap-2">
                                             <a href="{{ route('clt-layup.show', $layup) }}" class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium text-slate-600">View</a>

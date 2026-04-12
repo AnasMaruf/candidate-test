@@ -389,7 +389,7 @@ class LayupImportTest extends TestCase
 
     private function readSpreadsheetHeaderRow(string $path): array
     {
-        $zip = new ZipArchive();
+        $zip = new ZipArchive;
         $opened = $zip->open($path);
 
         $this->assertTrue($opened === true);

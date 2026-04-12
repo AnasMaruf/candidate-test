@@ -29,7 +29,7 @@
                             <div class="flex flex-wrap items-center gap-3">
                                 <h1 class="text-3xl font-semibold tracking-tight text-slate-900">Layup Specification: {{ $cltLayup->layup_code }}</h1>
                                 <span class="inline-flex rounded-full px-3 py-1 text-xs font-semibold {{ $cltLayup->status_badge_classes }}">
-                                    {{ ucfirst($cltLayup->status) }}
+                                    {{ $cltLayup->status_label }}
                                 </span>
                             </div>
                             <p class="mt-3 text-sm text-slate-500">{{ $cltLayup->name }}</p>
@@ -112,7 +112,7 @@
                                             <span class="inline-flex rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">{{ $layer->orientation_label }}</span>
                                         </td>
                                         <td class="px-6 py-4">
-                                            <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layer->grade_badge_classes }}">{{ $layer->grade }}</span>
+                                            <span class="inline-flex rounded-full px-3 py-1 text-xs font-medium {{ $layer->grade_badge_classes }}">{{ $layer->grade?->value }}</span>
                                         </td>
                                         <td class="px-6 py-4">
                                             <div class="flex justify-end gap-2">
@@ -181,7 +181,7 @@
                                             style="
                                                 height: {{ number_format($visualHeight, 2, '.', '') }}px;
                                                 width: {{ number_format($visualWidth, 2, '.', '') }}%;
-                                                background-color: {{ (int) $layer->angle === 90 ? '#d8ab72' : '#ead1aa' }};
+                                                background-color: {{ $layer->angle?->value === \App\Enums\LayerAngle::Transverse->value ? '#d8ab72' : '#ead1aa' }};
                                             "
                                         >
                                             <span>L{{ $layer->layer_order }} ({{ number_format($layer->thickness, 0) }}mm)</span>
